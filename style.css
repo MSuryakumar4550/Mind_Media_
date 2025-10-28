@@ -1,0 +1,661 @@
+/* --- Global Styles & Variables --- */
+:root {
+    --primary-color: #efbb54; /* Yellow accent */
+    --bg-color: #0a0a0a;      /* Dark background */
+    --text-color: #f0f0f0;   /* Light text */
+    --card-bg: #191919;      /* Darker card background */
+    --border-color: #333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* --- Particles.js Background --- */
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+/* --- Header & Navigation --- */
+#navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(5px);
+    z-index: 100;
+    transition: background-color 0.3s ease;
+}
+
+#navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+#navbar.sticky {
+    background: var(--bg-color);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+#navbar .logo img {
+    height: 60px;
+}
+
+#navbar nav ul {
+    display: flex;
+}
+
+#navbar nav li {
+    margin-left: 30px;
+}
+
+#navbar nav a {
+    color: var(--text-color);
+    font-weight: 500;
+    position: relative;
+    padding: 5px 0;
+    transition: color 0.3s ease;
+}
+
+#navbar nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+#navbar nav a:hover,
+#navbar nav a.active {
+    color: var(--primary-color);
+}
+
+#navbar nav a:hover::after,
+#navbar nav a.active::after {
+    width: 100%;
+}
+
+
+/* --- Sections --- */
+section {
+    position: relative;
+    padding: 80px 0;
+}
+
+.full-page {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.content-section {
+    background-color: var(--bg-color);
+    padding-top: 100px; /* Offset for sticky nav */
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Enhancement: Section title underline */
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--primary-color);
+    margin: 10px auto 0;
+}
+
+.section-subtitle {
+    font-size: 1.2rem;
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 50px auto;
+    color: #aaa;
+}
+
+
+/* --- Home/Hero Section --- */
+#home .hero-content {
+    max-width: 800px;
+}
+
+#home h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    perspective: 1000px; /* Added for 3D animation */
+}
+
+#home .scramble-text {
+    color: var(--primary-color);
+    display: inline-block; /* Added for 3D animation */
+}
+
+#home p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    color: #ccc;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin: 5px 10px; /* Added margin-top for mobile */
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--bg-color);
+    border: 2px solid var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: transparent;
+    color: var(--primary-color);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--text-color);
+    border: 2px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    border-color: var(--text-color);
+}
+
+
+/* --- About Section --- */
+.about-grid {
+    display: grid;
+    gap: 40px;
+}
+
+.about-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 30px;
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Alternating layout */
+.about-item:nth-child(even) {
+    grid-template-columns: 1fr 1fr;
+}
+
+.about-item:nth-child(even) .about-text {
+    order: 2;
+    /* Enhancement: Add accent border */
+    border-left: none;
+    border-right: 4px solid var(--primary-color);
+    padding-left: 30px;
+    padding-right: 26px;
+}
+
+.about-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.about-item:hover img {
+    transform: scale(1.05);
+}
+
+.about-item .about-text {
+    padding: 30px;
+    /* Enhancement: Add accent border */
+    border-left: 4px solid var(--primary-color);
+    padding-left: 26px;
+}
+
+/* Enhancement: Staggered fade-in */
+.about-item .about-text.is-visible {
+    transition-delay: 0.2s;
+}
+
+.about-item h3 {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.about-item blockquote {
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    border-left: 3px solid var(--primary-color);
+    padding-left: 15px;
+}
+
+
+/* --- Services Section --- */
+.service-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+}
+
+.service-card {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    flex-basis: 300px;
+}
+
+/* --- New class for the 2-card row --- */
+.service-card-wide {
+    flex-grow: 1;      /* Allows the card to grow */
+    max-width: 500px;  /* Stops it from stretching past 500px */
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+.service-card:hover img {
+    transform: scale(1.05); /* Changed back to subtle zoom */
+}
+
+.service-card img {
+    width: 100%;
+    height: 200px;
+    object-fit:cover;
+    transition: transform 0.4s ease;
+}
+
+.service-card h4 {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    padding: 20px 20px 10px 20px;
+}
+
+.service-card p {
+    padding: 0 20px 20px 20px;
+    color: #ccc;
+}
+
+
+/* --- Contact Section --- */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 40px;
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.contact-item i {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    background-color: #222;
+    padding: 15px;
+    border-radius: 50%;
+    margin-right: 20px;
+    width: 50px;
+    height: 50px;
+    line-height: 20px; /* Align icon better */
+    text-align: center;
+}
+
+.contact-item h4 {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.contact-item p {
+    color: #ccc;
+}
+
+.contact-map iframe {
+    border-radius: 10px;
+    height: 100%;
+    min-height: 350px;
+}
+
+/* --- Footer --- */
+footer {
+    background-color: var(--card-bg);
+    padding-top: 60px;
+    position: relative;
+    font-size: 0.9rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.footer-about .logo img {
+    height: 40px;
+    margin-bottom: 15px;
+}
+
+.footer-about p {
+    color: #aaa;
+    max-width: 300px;
+}
+
+.footer-links h4,
+.footer-social h4 {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #aaa;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--primary-color);
+}
+
+.footer-social a {
+    color: #aaa;
+    font-size: 1.3rem;
+    margin-right: 15px;
+    transition: color 0.3s ease;
+}
+
+.footer-social a:hover {
+    color: var(--primary-color);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Good for responsiveness */
+    gap: 10px; /* Adds space if they stack on mobile */
+
+    /* Align with the main container */
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 20px;
+
+    border-top: 1px solid var(--border-color);
+    color: #888;
+}
+
+/* --- Fade-in Animation --- */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Hamburger Menu Button --- */
+#hamburger-btn {
+    display: none; /* Hidden by default on desktop */
+    cursor: pointer;
+    z-index: 101; /* Make sure it's above other content */
+}
+
+#hamburger-btn .bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px 0;
+    background: var(--text-color);
+    transition: all 0.3s ease-in-out;
+}
+
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+
+    /* --- Mobile Navigation --- */
+    #home {
+        padding-top: 100px; /* Pushes content down below fixed nav */
+        align-items: flex-start; /* Aligns content to the top (respecting padding) */
+        min-height: 500px; /* Ensure home section isn't too short */
+        height: auto; /* Override full-page height */
+    }
+
+    /* Hide the main nav links and move them */
+    #main-nav {
+        display: none; /* Hide it by default */
+        position: absolute;
+        top: 100%; /* Position below the header container */
+        left: 0;
+        width: 100%;
+        background: var(--card-bg); /* Use card background for the menu */
+        padding: 10px 0;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    /* Show mobile nav when .active class is added by JS */
+    #main-nav.active {
+        display: block;
+    }
+
+    /* Stack nav links vertically */
+    #main-nav ul {
+        flex-direction: column;
+    }
+
+    #main-nav li {
+        margin: 0;
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Make links full-width for easy tapping */
+    #main-nav a {
+        display: block;
+        padding: 15px 0;
+        width: 100%;
+    }
+    #main-nav a:hover,
+    #main-nav a.active {
+        background: var(--border-color); /* Add a hover/active background */
+    }
+    #main-nav a::after {
+        display: none; /* Hide the desktop underline on mobile */
+    }
+
+    /* Show the hamburger button */
+    #hamburger-btn {
+        display: block;
+    }
+
+    /* Animate hamburger button to an "X" when active */
+    #hamburger-btn.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    #hamburger-btn.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+    #hamburger-btn.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /* --- Other Mobile Styles --- */
+
+    #home h1 {
+        font-size: 2.5rem;
+    }
+
+    .about-item,
+    .about-item:nth-child(even) {
+        grid-template-columns: 1fr;
+    }
+
+    .about-item:nth-child(even) img {
+        order: 0; /* Stack image on top */
+    }
+
+    .about-item:nth-child(even) .about-text {
+        order: 1; /* Text goes below image */
+        /* Fix border on mobile */
+        border-right: none;
+        border-left: 4px solid var(--primary-color);
+        padding-right: 30px;
+        padding-left: 26px;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Fix footer stacking */
+    .footer-bottom {
+        justify-content: center; /* Center the items when they stack */
+        text-align: center;
+    }
+}
+
+
+/* --- Letter Assembly Animation --- */
+/* This is the individual letter span created by JS */
+.scramble-text .letter {
+    display: inline-block;
+    opacity: 0;
+    transform-origin: 50% 50% 20px; /* Gives a 3D perspective */
+    animation: letter-in 0.4s ease-out forwards;
+}
+
+/* This class is added by JS to trigger the exit */
+.scramble-text .letter.letter-out {
+    animation: letter-out 0.3s ease-in forwards;
+}
+
+/* Keyframes for letters flying IN */
+@keyframes letter-in {
+    from {
+        opacity: 0;
+        /* Start from a random 3D position */
+        transform: translateZ(200px) translateY(-30px) rotateX(-90deg);
+    }
+    to {
+        opacity: 1;
+        /* End at the final spot */
+        transform: translateZ(0) translateY(0) rotateX(0deg);
+    }
+}
+
+/* Keyframes for letters flying OUT */
+@keyframes letter-out {
+    from {
+        opacity: 1;
+        transform: translateZ(0) translateY(0) rotateX(0deg);
+    }
+    to {
+        opacity: 0;
+        /* Fly away */
+        transform: translateZ(-100px) translateY(20px) rotateX(45deg);
+    }
+}
+
+/* --- Stats Section --- */
+.stats-container {
+    display: flex;
+    flex-wrap: wrap; /* Added for responsiveness */
+    justify-content: space-around;
+    text-align: center;
+    margin-bottom: 60px;
+    padding: 30px 20px; /* Added horizontal padding */
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    gap: 20px; /* Added for spacing */
+}
+
+.stat-item {
+    flex-basis: 200px; /* Each item will try to be 200px */
+}
+
+.stat-item h3 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.stat-item p {
+    font-size: 1rem;
+    color: #aaa;
+}
